@@ -1,7 +1,7 @@
-https://github.com/pnlbwh/luigi-pnlpipe/blob/hcp/workflows/hcp_pnl_topup.lsf was originally written for ERIS GPU cluster. But with dwindling hope of the latter's availability, we have transformed the script to work in PNL GPU machines with minimal modification necessary.
+[hcp_pnl_topup.lsf](https://github.com/pnlbwh/luigi-pnlpipe/blob/0582b5aa3426ed3ec36682c7c9f2e524e1e8fca0/workflows/hcp_pnl_topup.lsf) was originally written for ERIS GPU cluster. But with dwindling hope of the latter's availability, we have transformed the script to work in PNL GPU machines with minimal modification necessary.
 
 This code block already decides between environments in PNL and ERIS:
-https://github.com/pnlbwh/luigi-pnlpipe/blob/0582b5aa3426ed3ec36682c7c9f2e524e1e8fca0/workflows/hcp_pnl_topup.lsf#L73-L79
+[hcp_pnl_topup.lsf#L73-L79](https://github.com/pnlbwh/luigi-pnlpipe/blob/0582b5aa3426ed3ec36682c7c9f2e524e1e8fca0/workflows/hcp_pnl_topup.lsf#L73-L79)
 
 However, it could not be run parallelly so far. To achieve this step, we are making use of the `LSB_JOBINDEX` parameter within the script. The idea is that we shall provide this parameter from outside the script so it insinuates LSF/bsub's `LSB_JOBINDEX` value.
 
