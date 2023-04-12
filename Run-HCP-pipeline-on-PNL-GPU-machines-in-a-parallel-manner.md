@@ -9,6 +9,7 @@ However, it could not be run parallelly so far. To achieve this step, we are mak
 for LSB_JOBINDEX in {1..N/2}
 do
   echo $LSB_JOBINDEX
+  export LSB_JOBINDEX
   /data/pnl/soft/pnlpipe3/luigi-pnlpipe/workflows/hcp_pnl_topup_goldstein.lsf > /path/to/output/${LSB_JOBINDEX}.txt 2>&1
 done
 ```
