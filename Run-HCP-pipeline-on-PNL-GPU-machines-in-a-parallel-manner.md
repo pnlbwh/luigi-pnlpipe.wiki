@@ -143,6 +143,27 @@ echo "Elapsed time: $(($ELAPSED_TIME/60)) min $(($ELAPSED_TIME%60)) sec"
 
 5. Run the script. It will process the tasks in batches, ensuring that no more than MAX_PARALLEL_JOBS tasks are run in parallel.
 
+### Note on adapting script for use with batch parallel wrapper script:
+
+In your script you will need to make sure to have the following loop:
+
+```bash
+# Check if $caselist is a file
+if [ -f $caselist ]; then
+    # Extract the ${LSB_JOBINDEX}-th line from the file
+    c=`head -${LSB_JOBINDEX} $caselist | tail -1`
+
+    # Determine the number of GPUs and set the GPU to use
+    NUM_GPUS=`nvidia-smi -L | wc -l`
+    export CUDA_VISIBLE_DEVICES=$(( ${LSB_JOBINDEX} % ${NUM_GPUS} ))
+else
+    # Assign the value of $caselist to c
+    c=$caselist
+fi
+
+```
+This will ensure the GPU device is set properly based on the job index.
+
 ### Benefits:
 
 * Resource Management: By setting the MAX_PARALLEL_JOBS, you can maximize your computational resources without overburdening your system.
@@ -150,3 +171,7 @@ echo "Elapsed time: $(($ELAPSED_TIME/60)) min $(($ELAPSED_TIME%60)) sec"
 * Flexibility: You can provide a caselist as extensive as you need without manually splitting the list or managing individual processes.
 
 * Logging: Each job's output is saved in a separate file, making it easy to track and debug.
+
+
+For further questions or if you encounter any issues during execution, please create an issue in the [repository's issues section](https://github.com/pnlbwh/luigi-pnlpipe/issues). Ensure to provide a detailed description of the problem for a faster resolution.
+
