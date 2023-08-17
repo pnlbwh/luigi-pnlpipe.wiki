@@ -67,6 +67,9 @@ SCRIPT_PATH="/path/to/your/script.sh"
 # Define the maximum number of parallel jobs you want to run at a time.
 MAX_PARALLEL_JOBS=$(nvidia-smi -L | wc -l)
 
+# set the start time for time profiling
+START_TIME=$(date +%s)
+
 # Export CASELIST_PATH so it can be accessed by any scripts or programs we run.
 export CASELIST_PATH
 
@@ -124,6 +127,9 @@ done
 
 # Once all batches have been processed, print a completion message.
 echo "All jobs completed!"
+
+# Print the elapsed time.
+echo "Elapsed time: $(($ELAPSED_TIME/60)) min $(($ELAPSED_TIME%60)) sec"
 ```
 ### Instructions:
 
