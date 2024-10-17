@@ -22,22 +22,13 @@ A second for-loop can be written with indices `{N/2+1..N}`. That way we can proc
 
 ---
 
-## Parallel Execution
+## Advanced Parallel Execution using Batching
 
-To run tasks in parallel using the `hcp_pnl_topup_goldstein.lsf` script as an example, you can set up and utilize the `LSB_JOBINDEX` as shown below:
+Given the varying computational power of different systems and the need to run multiple tasks in parallel without overwhelming the resources, we have developed a robust parallel execution method. This approach allows you to define a caselist and by default will set a limit on the maximum number of parallel jobs, based on available GPUs or other resource considerations.
 
-```bash
-for LSB_JOBINDEX in {1..N}
-do
-  echo $LSB_JOBINDEX
-  export LSB_JOBINDEX
-  /data/pnl/soft/pnlpipe3/luigi-pnlpipe/workflows/hcp_pnl_topup_goldstein.lsf > /path/to/output/${LSB_JOBINDEX}.txt 2>&1 &
-done
-```
+### Warning
 
-### Warning: Use with Caution!
-
-The script contains the trailing `&` sign after the `hcp_pnl_topup_goldstein.lsf` command. This will launch each task in the background immediately after starting the previous one. 
+The above for loop contains the trailing `&` sign after the `hcp_pnl_topup_goldstein.lsf` command. This will launch each task in the background immediately after starting the previous one. 
 
 If you inadvertently set a large value for N, such as 100, and execute the script, it will attempt to run all 100 tasks simultaneously. This can heavily burden or even crash the system. It's imperative to:
 
@@ -47,11 +38,8 @@ If you inadvertently set a large value for N, such as 100, and execute the scrip
 
 If uncertain, consult a system administrator or someone familiar with the environment before running tasks in parallel.
 
-## Advanced Parallel Execution using Batching
 
-Given the varying computational power of different systems and the need to run multiple tasks in parallel without overwhelming the resources, we have developed a robust parallel execution method. This approach allows you to define a caselist and by default will set a limit on the maximum number of parallel jobs, based on available GPUs or other resource considerations.
-
-### Implementation:
+### Implementation
 
 The following script demonstrates a batching approach:
 
@@ -134,7 +122,7 @@ echo "All jobs completed!"
 # Print the elapsed time.
 echo "Elapsed time: $(($ELAPSED_TIME/60)) min $(($ELAPSED_TIME%60)) sec"
 ```
-### Instructions:
+### Instructions
 
 1. CASELIST_PATH: Replace /path/to/your/caselist.txt with the actual path to your list of cases or tasks.
 
@@ -167,7 +155,7 @@ fi
 ```
 This will ensure the GPU device is set properly based on the job index.
 
-### Benefits:
+### Benefits
 
 * Resource Management: By setting the MAX_PARALLEL_JOBS, you can maximize your computational resources without overburdening your system.
 
