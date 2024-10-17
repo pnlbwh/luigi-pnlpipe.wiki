@@ -1,6 +1,6 @@
 ## Parallel Execution
 
-(This section is written by Tashrif Billah)
+*(This section is written by Tashrif Billah)*
 
 [hcp_pnl_topup.lsf](https://github.com/pnlbwh/luigi-pnlpipe/blob/0582b5aa3426ed3ec36682c7c9f2e524e1e8fca0/workflows/hcp_pnl_topup.lsf) was originally written for ERIS GPU cluster. But with dwindling hope of the latter's availability, we have transformed the script to work in PNL GPU machines with minimal modification necessary.
 
@@ -23,6 +23,8 @@ A second for-loop can be written with indices `{N/2+1..N}`. That way we can proc
 ---
 
 ## Advanced Parallel Execution using Batching
+
+*(This section is written by Ryan Zurrin)*
 
 Given the varying computational power of different systems and the need to run multiple tasks in parallel without overwhelming the resources, we have developed a robust parallel execution method. This approach allows you to define a caselist and by default will set a limit on the maximum number of parallel jobs, based on available GPUs or other resource considerations.
 
