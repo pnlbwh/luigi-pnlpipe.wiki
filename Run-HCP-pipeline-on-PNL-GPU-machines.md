@@ -136,9 +136,9 @@ echo "Elapsed time: $(($ELAPSED_TIME/60)) min $(($ELAPSED_TIME%60)) sec"
 
 5. Run the script. It will process the tasks in batches, ensuring that no more than MAX_PARALLEL_JOBS tasks are run in parallel.
 
-### Note on adapting script for use with batch parallel wrapper script:
+### Adapt Script for Use with Batch Parallel Wrapper
 
-In your script you will need to make sure to have the following loop:
+In the original script, you will need to include the following block:
 
 ```bash
 # Check if $caselist is a file
